@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>216 converter | حوّل الصور وPDF والصوت والبيانات مجاناً في متصفحك</title>
+  <meta name="description" content="حوّل الصور وملفات PDF والصوت والفيديو وCSV وJSON وXML وMarkdown مباشرة في متصفحك، دون رفع الملفات إلى أي خادم.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://example.com/">
+  <meta property="og:title" content="216 converter">
+  <meta property="og:description" content="حوّل ملفاتك مباشرة في متصفحك، دون رفعها.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #EDF0EE;
+      --surface: #F7F9F8;
+      --ink: #17201D;
+      --muted: #5B6661;
+      --line: #C8D0CB;
+      --accent: #0E6B57;
+      --accent-hover: #0A5A48;
+      --danger: #9B2C2C;
+      --radius: 6px;
+      --focus: 3px solid #0E6B57;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans Arabic", Tahoma, "Segoe UI", sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    :focus-visible { outline: var(--focus); outline-offset: 2px; }
+
+    .wrap { width: min(100% - 2rem, 760px); margin-inline: auto; }
+
+    header { padding: 1.5rem 0 0; }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 1rem;
+    }
+    .brand-text { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+    .brand strong { font-size: 1.125rem; font-weight: 700; }
+    .brand span { font-size: 0.875rem; color: var(--muted); }
+
+    /* زر تبديل اللغة الدائري */
+    .lang-toggle {
+      appearance: none;
+      width: 2.5rem;
+      height: 2.5rem;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .lang-toggle:hover { background: var(--ink); color: var(--surface); }
+
+    .hero { padding: 3rem 0 2rem; }
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero p { margin: 0; max-width: 36em; color: var(--muted); font-size: 1.0625rem; }
+    .privacy {
+      margin-top: 1.5rem;
+      padding-inline-start: 1rem;
+      border-inline-start: 3px solid var(--accent);
+      color: var(--ink) !important;
+      font-size: 0.9375rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 1.5rem;
+      border-bottom: 1px solid var(--line);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .tabs button {
+      appearance: none;
+      background: none;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      padding: 0.75rem 0;
+      margin-bottom: -1px;
+      font: inherit;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tabs button[aria-selected="true"] {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+    .tabs button:hover { color: var(--ink); }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 0;
+      padding: 1.5rem;
+    }
+    .panel h2 { margin: 0 0 0.25rem; font-size: 1.25rem; font-weight: 600; }
+    .lead { margin: 0 0 1.25rem; color: var(--muted); font-size: 0.9375rem; }
+
+    .field { margin-bottom: 1rem; }
+    .field label { display: block; font-weight: 500; margin-bottom: 0.375rem; font-size: 0.9375rem; }
+
+    select, textarea, input[type="range"] { font: inherit; }
+    select {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--ink);
+    }
+    select:disabled { background: #EEF1EF; color: var(--muted); }
+    textarea {
+      width: 100%;
+      min-height: 9rem;
+      padding: 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--ink);
+      resize: vertical;
+      direction: ltr;
+      text-align: left;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 0.875rem;
+    }
+    textarea.out { background: #FBFCFB; }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 560px) {
+      .row { grid-template-columns: 1fr; }
+      .panel { padding: 1.25rem; }
+      .tabs { gap: 1rem; }
+    }
+
+    /* منطقة الرفع */
+    .drop {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 2rem 1rem;
+      text-align: center;
+      border: 1.5px dashed var(--muted);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+    .drop.over { border-color: var(--accent); color: var(--ink); }
+    .drop input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .drop p { margin: 0; }
+
+    .fileinfo {
+      margin: -0.5rem 0 1rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0 0; }
+    button.primary, a.button {
+      appearance: none;
+      display: inline-block;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      padding: 0.6rem 1.25rem;
+      border-radius: var(--radius);
+      font: inherit;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    button.primary:hover, a.button:hover { background: var(--accent-hover); }
+    button.primary:disabled {
+      background: var(--line);
+      border-color: var(--line);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+    button.secondary {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 0.6rem 1.25rem;
+      border-radius: var(--radius);
+      font: inherit;
+      cursor: pointer;
+    }
+    button.secondary:hover { border-color: var(--muted); }
+    button.ghost {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      padding: 0.5rem 1.1rem;
+      border-radius: var(--radius);
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button.ghost:hover { background: var(--ink); color: #fff; }
+
+    .status { min-height: 1.5em; margin: 1rem 0 0; font-size: 0.9375rem; color: var(--muted); }
+    .status.error { color: var(--danger); }
+    .status.ok { color: var(--accent); }
+
+    .preview { margin-top: 1rem; text-align: center; }
+    .preview img {
+      max-width: 100%;
+      max-height: 320px;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: conic-gradient(#e6e9e7 25%, #fff 0 50%, #e6e9e7 0 75%, #fff 0) 0 0 / 16px 16px;
+    }
+    .meta { margin-top: 0.5rem; font-size: 0.875rem; color: var(--muted); }
+
+    .range-value { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.875rem; }
+
+    section.info { padding: 2.5rem 0 1rem; }
+    section.info h2 { font-size: 1.125rem; font-weight: 600; margin: 0 0 0.75rem; }
+    section.info p, section.info li { color: var(--muted); font-size: 0.9375rem; }
+    section.info ul { padding-inline-start: 1.25rem; margin: 0 0 1.5rem; }
+    section.info li { margin-bottom: 0.5rem; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 2rem;
+      padding: 1.25rem 0 2.5rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    footer strong { color: var(--ink); font-weight: 600; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-text">
+          <strong data-i18n="brand">216 converter</strong>
+          <span data-i18n="brandSub">يعمل داخل متصفحك</span>
+        </div>
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="English">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <h1 data-i18n="heroTitle">حوّل ملفاتك في ثوانٍ</h1>
+        <p data-i18n="heroText">صور، ملفات PDF، صوت، فيديو، بيانات، ونصوص. اختر الملف وستظهر لك الصيغ المتاحة له.</p>
+        <p class="privacy" data-i18n="privacy">ملفاتك تبقى على جهازك. التحويل يتم داخل المتصفح، ولا تُرفع أي بيانات إلى الإنترنت.</p>
+      </div>
+
+      <ul class="tabs" role="tablist" aria-label="طريقة التحويل">
+        <li><button type="button" role="tab" id="tab-file" aria-controls="panel-file" aria-selected="true" data-i18n="tabFile">تحويل ملف</button></li>
+        <li><button type="button" role="tab" id="tab-text" aria-controls="panel-text" aria-selected="false" tabindex="-1" data-i18n="tabText">تحويل نص ملصوق</button></li>
+      </ul>
+
+      <!-- لوحة الملفات -->
+      <div class="panel" id="panel-file" role="tabpanel" aria-labelledby="tab-file">
+        <h2 data-i18n="fileTitle">تحويل ملف</h2>
+        <p class="lead" data-i18n="fileLead">ارفع أي ملف، وسنعرض لك الصيغ التي يمكن تحويله إليها. الحد الأقصى 100 ميغابايت.</p>
+
+        <div class="drop" id="file-drop">
+          <p data-i18n="dropText">اسحب الملف إلى هنا أو</p>
+          <button type="button" class="ghost" id="choose-btn" data-i18n="chooseFile">اختر ملفاً</button>
+          <input type="file" id="file-input" tabindex="-1" aria-hidden="true">
+        </div>
+        <p class="fileinfo" id="file-info" hidden></p>
+
+        <div class="row">
+          <div class="field">
+            <label for="file-target" data-i18n="targetLabel">الصيغة الجديدة</label>
+            <select id="file-target" disabled></select>
+          </div>
+          <div class="field">
+            <label for="file-quality"><span data-i18n="qualityLabel">الجودة</span> <span class="range-value" id="quality-value">90%</span></label>
+            <input type="range" id="file-quality" min="10" max="100" value="90" step="5" style="width:100%">
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="primary" id="file-convert" disabled data-i18n="convertBtn">حوّل الملف</button>
+          <a class="button" id="file-download" hidden download data-i18n="download">تنزيل</a>
+        </div>
+
+        <p class="status" id="file-status" role="status" aria-live="polite"></p>
+
+        <div class="preview" id="file-preview" hidden>
+          <img id="file-out" alt="">
+          <p class="meta" id="file-meta"></p>
+        </div>
+      </div>
+
+      <!-- لوحة النص -->
+      <div class="panel" id="panel-text" role="tabpanel" aria-labelledby="tab-text" hidden>
+        <h2 data-i18n="textTitle">تحويل نص ملصوق</h2>
+        <p class="lead" data-i18n="textLead">اختر نوع النص الذي تلصقه ونوع الناتج المطلوب، ثم اضغط التحويل.</p>
+
+        <div class="row">
+          <div class="field">
+            <label for="text-src" data-i18n="srcLabel">نوع الإدخال</label>
+            <select id="text-src"></select>
+          </div>
+          <div class="field">
+            <label for="text-dst" data-i18n="dstLabel">نوع الناتج</label>
+            <select id="text-dst"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="text-input" data-i18n="textLabel">النص</label>
+          <textarea id="text-input" spellcheck="false" data-i18n-ph="textPlaceholder" placeholder='[{"الاسم": "سارة", "المدينة": "الرياض"}]'></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="primary" id="text-run" data-i18n="textRun">حوّل النص</button>
+        </div>
+
+        <p class="status" id="text-status" role="status" aria-live="polite"></p>
+
+        <div class="field" id="text-output-wrap" style="margin-top:1rem" hidden>
+          <label for="text-output" data-i18n="outputLabel">الناتج</label>
+          <textarea id="text-output" class="out" readonly spellcheck="false"></textarea>
+          <div class="actions">
+            <button type="button" class="secondary" id="text-download" data-i18n="downloadFile">تنزيل الملف</button>
+            <button type="button" class="secondary" id="text-copy" data-i18n="copy">نسخ</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="info" aria-labelledby="what">
+        <h2 id="what" data-i18n="whatTitle">ما الذي يمكن تحويله؟</h2>
+        <ul>
+          <li data-i18n="info1">الصور: PNG وJPG وWEBP وGIF وBMP وSVG، وتحويلها إلى PNG أو JPG أو WEBP أو PDF.</li>
+          <li data-i18n="info2">PDF: تحويل الصفحة الأولى إلى صورة PNG أو JPG، واستخراج النص من الصفحات.</li>
+          <li data-i18n="info3">الصوت والفيديو: تحويل الصوت إلى WAV. الفيديو يُحوّل صوته فقط، وقد لا تدعم بعض الصيغ في بعض المتصفحات.</li>
+          <li data-i18n="info4">البيانات والنصوص: CSV وTSV وJSON وXML وMarkdown، مع التحويل بينها.</li>
+          <li data-i18n="info5">أي ملف: تحويله إلى نص Base64، وإعادة النص إلى ملف.</li>
+        </ul>
+        <p data-i18n="infoNote">ملفات Word وExcel وأرشيفات ZIP لا يمكن تحويلها هنا حالياً.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p data-i18n="madeBy">صنع من قبل <strong>Arabdev_216</strong></p>
+    </footer>
+  </div>
+
+  <!-- مكتبة إنشاء PDF من الصور -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- مكتبة قراءة PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const $ = (id) => document.getElementById(id);
+      const MAX_BYTES = 100 * 1024 * 1024;
+
+      if (window.pdfjsLib) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      }
+
+      // ---------- الترجمات ----------
+      const I18N = {
+        ar: {
+          title: "216 converter | حوّل الصور وPDF والصوت والبيانات مجاناً في متصفحك",
+          metaDesc: "حوّل الصور وملفات PDF والصوت والفيديو وCSV وJSON وXML وMarkdown مباشرة في متصفحك، دون رفع الملفات إلى أي خادم.",
+          brand: "216 converter",
+          brandSub: "يعمل داخل متصفحك",
+          heroTitle: "حوّل ملفاتك في ثوانٍ",
+          heroText: "صور، ملفات PDF، صوت، فيديو، بيانات، ونصوص. اختر الملف وستظهر لك الصيغ المتاحة له.",
+          privacy: "ملفاتك تبقى على جهازك. التحويل يتم داخل المتصفح، ولا تُرفع أي بيانات إلى الإنترنت.",
+          tabFile: "تحويل ملف",
+          tabText: "تحويل نص ملصوق",
+          fileTitle: "تحويل ملف",
+          fileLead: "ارفع أي ملف، وسنعرض لك الصيغ التي يمكن تحويله إليها. الحد الأقصى 100 ميغابايت.",
+          dropText: "اسحب الملف إلى هنا أو",
+          chooseFile: "اختر ملفاً",
+          targetLabel: "الصيغة الجديدة",
+          qualityLabel: "الجودة",
+          notApplied: "غير مطبّق",
+          chooseFirst: "اختر ملفاً أولاً",
+          convertBtn: "حوّل الملف",
+          download: "تنزيل",
+          textTitle: "تحويل نص ملصوق",
+          textLead: "اختر نوع النص الذي تلصقه ونوع الناتج المطلوب، ثم اضغط التحويل.",
+          srcLabel: "نوع الإدخال",
+          dstLabel: "نوع الناتج",
+          textLabel: "النص",
+          textPlaceholder: '[{"الاسم": "سارة", "المدينة": "الرياض"}]',
+          textRun: "حوّل النص",
+          outputLabel: "الناتج",
+          downloadFile: "تنزيل الملف",
+          copy: "نسخ",
+          whatTitle: "ما الذي يمكن تحويله؟",
+          info1: "الصور: PNG وJPG وWEBP وGIF وBMP وSVG، وتحويلها إلى PNG أو JPG أو WEBP أو PDF.",
+          info2: "PDF: تحويل الصفحة الأولى إلى صورة PNG أو JPG، واستخراج النص من الصفحات.",
+          info3: "الصوت والفيديو: تحويل الصوت إلى WAV. الفيديو يُحوّل صوته فقط، وقد لا تدعم بعض الصيغ في بعض المتصفحات.",
+          info4: "البيانات والنصوص: CSV وTSV وJSON وXML وMarkdown، مع التحويل بينها.",
+          info5: "أي ملف: تحويله إلى نص Base64، وإعادة النص إلى ملف.",
+          infoNote: "ملفات Word وExcel وأرشيفات ZIP لا يمكن تحويلها هنا حالياً.",
+          madeBy: "صنع من قبل Arabdev_216",
+          toggleLabel: "Switch to English",
+          fileLabel: "الملف",
+          typeLabel: "النوع",
+          unknownType: "غير معروف",
+          ready: "اختر الصيغة الجديدة ثم اضغط التحويل.",
+          tooBig: "الملف أكبر من 100 ميغابايت.",
+          converting: "جارٍ التحويل...",
+          success: "تم التحويل بنجاح.",
+          errGeneric: "حدث خطأ أثناء التحويل.",
+          errConvert: "تعذّر التحويل",
+          errEmpty: "الحقل فارغ. الصق النص أولاً.",
+          copied: "تم نسخ الناتج.",
+          copyManual: "انسخ النص يدوياً من الحقل.",
+          smallerBy: "أصغر بنسبة {p}%",
+          imgOpenFail: "تعذّر فتح الصورة. قد يكون الملف تالفاً أو غير مدعوم.",
+          canvasFail: "هذا المتصفح لا يدعم التحويل إلى هذه الصيغة.",
+          libFail: "تعذّر تحميل مكتبة PDF. تحقق من اتصالك بالإنترنت.",
+          audioNoCtx: "هذا المتصفح لا يدعم معالجة الصوت.",
+          audioFail: "المتصفح لا يستطيع قراءة الصوت في هذا الملف.",
+          xmlInvalid: "ملف XML غير صالح.",
+          b64Invalid: "النص ليس Base64 صالحاً.",
+          csvRows: "الملف يحتاج إلى صف للعناوين وصف واحد على الأقل للبيانات.",
+          emptyArray: "المصفوفة فارغة.",
+          noFields: "لا توجد حقول لتحويلها."
+        },
+        en: {
+          title: "216 converter | Convert images, PDFs, audio and data free in your browser",
+          metaDesc: "Convert images, PDFs, audio, video, CSV, JSON, XML and Markdown right in your browser, without uploading files to any server.",
+          brand: "216 converter",
+          brandSub: "Runs in your browser",
+          heroTitle: "Convert your files in seconds",
+          heroText: "Images, PDFs, audio, video, data and text. Pick a file and see the formats available for it.",
+          privacy: "Your files stay on your device. Conversion happens in the browser, and nothing is uploaded to the internet.",
+          tabFile: "Convert a file",
+          tabText: "Convert pasted text",
+          fileTitle: "Convert a file",
+          fileLead: "Upload any file and we will show the formats it can be converted to. Maximum 100 MB.",
+          dropText: "Drag a file here or",
+          chooseFile: "Choose a file",
+          targetLabel: "New format",
+          qualityLabel: "Quality",
+          notApplied: "Not applicable",
+          chooseFirst: "Choose a file first",
+          convertBtn: "Convert file",
+          download: "Download",
+          textTitle: "Convert pasted text",
+          textLead: "Choose the input type and the output format, then press convert.",
+          srcLabel: "Input type",
+          dstLabel: "Output type",
+          textLabel: "Text",
+          textPlaceholder: '[{"name": "Sara", "city": "Riyadh"}]',
+          textRun: "Convert text",
+          outputLabel: "Output",
+          downloadFile: "Download file",
+          copy: "Copy",
+          whatTitle: "What can be converted?",
+          info1: "Images: PNG, JPG, WEBP, GIF, BMP and SVG, converted to PNG, JPG, WEBP or PDF.",
+          info2: "PDF: convert the first page to PNG or JPG, and extract the text from all pages.",
+          info3: "Audio and video: convert audio to WAV. Video conversion keeps only its audio, and some formats may not be supported by every browser.",
+          info4: "Data and text: CSV, TSV, JSON, XML and Markdown, with conversion between them.",
+          info5: "Any file: convert it to Base64 text, and turn Base64 text back into a file.",
+          infoNote: "Word, Excel and ZIP archives cannot be converted here yet.",
+          madeBy: "Powered by Arabdev_216",
+          toggleLabel: "التبديل إلى العربية",
+          fileLabel: "File",
+          typeLabel: "Type",
+          unknownType: "Unknown",
+          ready: "Choose the new format, then press convert.",
+          tooBig: "The file is larger than 100 MB.",
+          converting: "Converting...",
+          success: "Converted successfully.",
+          errGeneric: "An error occurred during conversion.",
+          errConvert: "Conversion failed",
+          errEmpty: "The field is empty. Paste the text first.",
+          copied: "Output copied.",
+          copyManual: "Copy the text manually from the field.",
+          smallerBy: "{p}% smaller",
+          imgOpenFail: "Could not open the image. The file may be damaged or unsupported.",
+          canvasFail: "This browser does not support converting to this format.",
+          libFail: "Could not load the PDF library. Check your internet connection.",
+          audioNoCtx: "This browser does not support audio processing.",
+          audioFail: "The browser cannot read the audio in this file.",
+          xmlInvalid: "Invalid XML file.",
+          b64Invalid: "The text is not valid Base64.",
+          csvRows: "The file needs a header row and at least one data row.",
+          emptyArray: "The array is empty.",
+          noFields: "No fields to convert."
+        }
+      };
+
+      let lang = "ar";
+
+      function t(key) {
+        const dict = I18N[lang];
+        return dict[key] !== undefined ? dict[key] : I18N.ar[key];
+      }
+
+      function L(label) {
+        return typeof label === "string" ? label : label[lang];
+      }
+
+      // خطأ يحمل مفتاح الترجمة حتى يُعاد عرضه باللغة الحالية
+      function fail(key) {
+        const e = new Error(t(key));
+        e.key = key;
+        return e;
+      }
+
+      // ---------- أدوات عامة ----------
+      const statusMap = new Map();
+
+      function setStatus(el, key, type, suffix, raw) {
+        statusMap.set(el.id, { key, type, suffix: suffix || "", raw: !!raw });
+        renderStatus(el);
+      }
+
+      function renderStatus(el) {
+        const s = statusMap.get(el.id);
+        if (!s) { el.textContent = ""; el.className = "status"; return; }
+        el.textContent = s.raw ? s.key : t(s.key) + s.suffix;
+        el.className = "status" + (s.type ? " " + s.type : "");
+      }
+
+      function extOf(name) {
+        const m = /\.([^.]+)$/.exec(name);
+        return m ? m[1].toLowerCase() : "";
+      }
+
+      function baseName(name) {
+        return name.replace(/\.[^.]+$/, "") || "file";
+      }
+
+      function formatSize(bytes) {
+        const u = lang === "ar" ? ["بايت", "كيلوبايت", "ميغابايت"] : ["B", "KB", "MB"];
+        if (bytes < 1024) return bytes + " " + u[0];
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " " + u[1];
+        return (bytes / (1024 * 1024)).toFixed(2) + " " + u[2];
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function escHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function textBlob(text, mime) {
+        // BOM يساعد برنامج Excel على قراءة العربية بشكل صحيح
+        const bom = /csv|tab-separated/.test(mime) ? "\uFEFF" : "";
+        return new Blob([bom + text], { type: mime + ";charset=utf-8" });
+      }
+
+      // ---------- قراءة وكتابة CSV وTSV ----------
+      function parseDelim(text, delim) {
+        const rows = [];
+        let row = [];
+        let field = "";
+        let inQuotes = false;
+
+        for (let i = 0; i < text.length; i++) {
+          const c = text[i];
+          if (inQuotes) {
+            if (c === '"') {
+              if (text[i + 1] === '"') { field += '"'; i++; }
+              else inQuotes = false;
+            } else {
+              field += c;
+            }
+          } else if (c === '"') {
+            inQuotes = true;
+          } else if (c === delim) {
+            row.push(field);
+            field = "";
+          } else if (c === "\n" || c === "\r") {
+            if (c === "\r" && text[i + 1] === "\n") i++;
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = "";
+          } else {
+            field += c;
+          }
+        }
+        if (field.length || row.length) {
+          row.push(field);
+          rows.push(row);
+        }
+        return rows.filter((r) => !(r.length === 1 && r[0] === ""));
+      }
+
+      function escCsv(v) {
+        const s = v === null || v === undefined ? "" : String(v);
+        return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }
+
+      function cellValue(v) {
+        return v !== null && typeof v === "object" ? JSON.stringify(v) : v;
+      }
+
+      function csvToJson(text, delim) {
+        const rows = parseDelim(text.replace(/^\uFEFF/, ""), delim);
+        if (rows.length < 2) throw fail("csvRows");
+        const headers = rows[0].map((h) => h.trim());
+        const data = rows.slice(1).map((r) => {
+          const obj = {};
+          headers.forEach((h, i) => {
+            obj[h || "column" + (i + 1)] = r[i] !== undefined ? r[i] : "";
+          });
+          return obj;
+        });
+        return JSON.stringify(data, null, 2);
+      }
+
+      function jsonToCsv(text) {
+        let data = JSON.parse(text);
+        if (!Array.isArray(data)) data = [data];
+        if (data.length === 0) throw fail("emptyArray");
+
+        const keys = [];
+        const seen = new Set();
+        data.forEach((item) => {
+          if (item && typeof item === "object") {
+            Object.keys(item).forEach((k) => {
+              if (!seen.has(k)) { seen.add(k); keys.push(k); }
+            });
+          }
+        });
+        if (keys.length === 0) throw fail("noFields");
+
+        const lines = [keys.map(escCsv).join(",")];
+        data.forEach((item) => {
+          lines.push(keys.map((k) => escCsv(cellValue(item ? item[k] : ""))).join(","));
+        });
+        return lines.join("\r\n");
+      }
+
+      function csvToTsv(text) {
+        return parseDelim(text.replace(/^\uFEFF/, ""), ",")
+          .map((r) => r.map((c) => c.replace(/[\t\r\n]+/g, " ")).join("\t"))
+          .join("\n");
+      }
+
+      function tsvToCsv(text) {
+        return parseDelim(text.replace(/^\uFEFF/, ""), "\t")
+          .map((r) => r.map(escCsv).join(","))
+          .join("\r\n");
+      }
+
+      // ---------- JSON وXML ----------
+      function jsonToXml(text) {
+        const data = JSON.parse(text);
+        const safeTag = (n) => {
+          let s = String(n).replace(/[^\p{L}\p{N}_\-.]/gu, "_");
+          if (!/^[\p{L}_]/u.test(s)) s = "x" + s;
+          return s;
+        };
+        const build = (tag, val) => {
+          const tg = safeTag(tag);
+          if (Array.isArray(val)) return val.map((v) => build("item", v)).join("");
+          if (val !== null && typeof val === "object") {
+            return "<" + tg + ">" + Object.keys(val).map((k) => build(k, val[k])).join("") + "</" + tg + ">";
+          }
+          return "<" + tg + ">" + (val === null ? "" : escHtml(val)) + "</" + tg + ">";
+        };
+        const root = Array.isArray(data)
+          ? "<root>" + data.map((v) => build("item", v)).join("") + "</root>"
+          : build("root", data);
+        return '<?xml version="1.0" encoding="UTF-8"?>\n' + root;
+      }
+
+      function xmlToJson(text) {
+        const doc = new DOMParser().parseFromString(text, "application/xml");
+        if (doc.getElementsByTagName("parsererror").length) throw fail("xmlInvalid");
+
+        const conv = (el) => {
+          const kids = Array.from(el.children);
+          if (!kids.length) return el.textContent.trim();
+          const obj = {};
+          kids.forEach((k) => {
+            const v = conv(k);
+            const key = k.localName;
+            if (Object.prototype.hasOwnProperty.call(obj, key)) {
+              if (!Array.isArray(obj[key])) obj[key] = [obj[key]];
+              obj[key].push(v);
+            } else {
+              obj[key] = v;
+            }
+          });
+          return obj;
+        };
+        const root = doc.documentElement;
+        return JSON.stringify({ [root.localName]: conv(root) }, null, 2);
+      }
+
+      // ---------- Markdown ----------
+      function mdInline(s) {
+        let x = escHtml(s);
+        x = x.replace(/`([^`]+)`/g, "<code>$1</code>");
+        x = x.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        x = x.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+        x = x.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, tx, u) =>
+          /^(https?:|mailto:|\/|#)/i.test(u) ? '<a href="' + u + '">' + tx + "</a>" : tx
+        );
+        return x;
+      }
+
+      function mdToHtml(md) {
+        const lines = md.replace(/\r\n?/g, "\n").split("\n");
+        const out = [];
+        let para = [];
+        let inList = false;
+
+        const flushPara = () => {
+          if (para.length) {
+            out.push("<p>" + para.map(mdInline).join("<br>") + "</p>");
+            para = [];
+          }
+        };
+        const closeList = () => {
+          if (inList) { out.push("</ul>"); inList = false; }
+        };
+
+        for (const line of lines) {
+          const h = /^(#{1,6})\s+(.*)$/.exec(line);
+          const li = /^\s*[-*]\s+(.*)$/.exec(line);
+          if (h) {
+            flushPara(); closeList();
+            const n = h[1].length;
+            out.push("<h" + n + ">" + mdInline(h[2]) + "</h" + n + ">");
+          } else if (li) {
+            flushPara();
+            if (!inList) { out.push("<ul>"); inList = true; }
+            out.push("<li>" + mdInline(li[1]) + "</li>");
+          } else if (line.trim() === "") {
+            flushPara(); closeList();
+          } else {
+            closeList();
+            para.push(line.trim());
+          }
+        }
+        flushPara();
+        closeList();
+
+        return '<!DOCTYPE html>\n<html>\n<head><meta charset="UTF-8"></head>\n<body>\n' +
+          out.join("\n") + "\n</body>\n</html>";
+      }
+
+      // جدول التحويلات النصية: المفتاح "المصدر>الناتج"
+      const SRC_LABELS = { csv: "CSV", tsv: "TSV", json: "JSON", xml: "XML", md: "Markdown" };
+      const TEXT_CONV = {
+        "csv>json": { label: "JSON", ext: "json", mime: "application/json", fn: (s) => csvToJson(s, ",") },
+        "tsv>json": { label: "JSON", ext: "json", mime: "application/json", fn: (s) => csvToJson(s, "\t") },
+        "csv>tsv": { label: "TSV", ext: "tsv", mime: "text/tab-separated-values", fn: csvToTsv },
+        "tsv>csv": { label: "CSV", ext: "csv", mime: "text/csv", fn: tsvToCsv },
+        "json>csv": { label: "CSV", ext: "csv", mime: "text/csv", fn: jsonToCsv },
+        "json>xml": { label: "XML", ext: "xml", mime: "application/xml", fn: jsonToXml },
+        "xml>json": { label: "JSON", ext: "json", mime: "application/json", fn: xmlToJson },
+        "md>html": { label: "HTML", ext: "html", mime: "text/html", fn: mdToHtml }
+      };
+
+      // ---------- أدوات الصور والصوت و PDF ----------
+      async function imageToCanvas(file, flatten) {
+        const url = URL.createObjectURL(file);
+        try {
+          const img = new Image();
+          img.src = url;
+          await img.decode();
+          const c = document.createElement("canvas");
+          c.width = img.naturalWidth || 1024;
+          c.height = img.naturalHeight || 1024;
+          const ctx = c.getContext("2d");
+          if (flatten) {
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, c.width, c.height);
+          }
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          return c;
+        } catch (e) {
+          throw fail("imgOpenFail");
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      }
+
+      function canvasToBlob(c, mime, quality) {
+        return new Promise((resolve, reject) => {
+          c.toBlob((b) => (b ? resolve(b) : reject(fail("canvasFail"))), mime, quality);
+        });
+      }
+
+      async function loadPdf(file) {
+        if (!window.pdfjsLib) throw fail("libFail");
+        const data = await file.arrayBuffer();
+        return window.pdfjsLib.getDocument({ data }).promise;
+      }
+
+      async function pdfFirstPageCanvas(file) {
+        const pdf = await loadPdf(file);
+        const page = await pdf.getPage(1);
+        const vp = page.getViewport({ scale: 2 });
+        const c = document.createElement("canvas");
+        c.width = Math.floor(vp.width);
+        c.height = Math.floor(vp.height);
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, c.width, c.height);
+        await page.render({ canvasContext: ctx, viewport: vp }).promise;
+        return c;
+      }
+
+      async function pdfToText(file) {
+        const pdf = await loadPdf(file);
+        const parts = [];
+        for (let i = 1; i <= pdf.numPages; i++) {
+          const page = await pdf.getPage(i);
+          const content = await page.getTextContent();
+          parts.push(content.items.map((it) => it.str + (it.hasEOL ? "\n" : " ")).join("").trim());
+        }
+        return parts.join("\n\n");
+      }
+
+      function encodeWav(audioBuffer) {
+        const channels = audioBuffer.numberOfChannels;
+        const sampleRate = audioBuffer.sampleRate;
+        const length = audioBuffer.length;
+        const blockAlign = channels * 2;
+        const dataSize = length * blockAlign;
+        const buffer = new ArrayBuffer(44 + dataSize);
+        const view = new DataView(buffer);
+
+        const writeString = (offset, s) => {
+          for (let i = 0; i < s.length; i++) view.setUint8(offset + i, s.charCodeAt(i));
+        };
+
+        writeString(0, "RIFF");
+        view.setUint32(4, 36 + dataSize, true);
+        writeString(8, "WAVE");
+        writeString(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, channels, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * blockAlign, true);
+        view.setUint16(32, blockAlign, true);
+        view.setUint16(34, 16, true);
+        writeString(36, "data");
+        view.setUint32(40, dataSize, true);
+
+        const chans = [];
+        for (let c = 0; c < channels; c++) chans.push(audioBuffer.getChannelData(c));
+
+        let offset = 44;
+        for (let i = 0; i < length; i++) {
+          for (let c = 0; c < channels; c++) {
+            const s = Math.max(-1, Math.min(1, chans[c][i]));
+            view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+            offset += 2;
+          }
+        }
+        return new Blob([buffer], { type: "audio/wav" });
+      }
+
+      async function audioToWav(file) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) throw fail("audioNoCtx");
+        const ctx = new Ctx();
+        try {
+          const buf = await ctx.decodeAudioData(await file.arrayBuffer());
+          return encodeWav(buf);
+        } catch (e) {
+          throw fail("audioFail");
+        } finally {
+          ctx.close();
+        }
+      }
+
+      function bytesToBase64(buffer) {
+        const bytes = new Uint8Array(buffer);
+        let binary = "";
+        const CHUNK = 0x8000;
+        for (let i = 0; i < bytes.length; i += CHUNK) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+        }
+        return btoa(binary).replace(/(.{76})/g, "$1\n");
+      }
+
+      function base64ToBytes(text) {
+        const clean = text.replace(/\s+/g, "");
+        if (!/^[A-Za-z0-9+/]*={0,2}$/.test(clean)) throw fail("b64Invalid");
+        const binary = atob(clean);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return bytes;
+      }
+
+      // ---------- تحديد الصيغ المتاحة لكل ملف ----------
+      const RASTER = {
+        png: { label: "PNG", ext: "png", mime: "image/png" },
+        jpg: { label: "JPG", ext: "jpg", mime: "image/jpeg", quality: true, flatten: true },
+        webp: { label: "WEBP", ext: "webp", mime: "image/webp", quality: true }
+      };
+      const IMAGE_EXT = ["png", "jpg", "jpeg", "webp", "gif", "bmp", "svg"];
+      const AV_EXT = ["mp3", "wav", "ogg", "m4a", "aac", "flac", "mp4", "webm", "mov"];
+
+      function makeTargets(file) {
+        const ext = extOf(file.name);
+        const norm = ext === "jpeg" ? "jpg" : ext;
+        const targets = [];
+        const add = (t) => targets.push(t);
+
+        if (IMAGE_EXT.includes(ext)) {
+          ["png", "jpg", "webp"].forEach((k) => {
+            if (k === norm) return;
+            const r = RASTER[k];
+            add({
+              label: r.label, ext: r.ext, mime: r.mime, quality: !!r.quality,
+              run: async (f, o) => canvasToBlob(await imageToCanvas(f, !!r.flatten), r.mime, o.q)
+            });
+          });
+          add({
+            label: "PDF", ext: "pdf", mime: "application/pdf", quality: false,
+            run: async (f) => {
+              const c = await imageToCanvas(f, true);
+              const jsPDF = window.jspdf && window.jspdf.jsPDF;
+              if (!jsPDF) throw fail("libFail");
+              const doc = new jsPDF({
+                unit: "px",
+                format: [c.width, c.height],
+                orientation: c.width > c.height ? "landscape" : "portrait",
+                hotfixes: ["px_scaling"]
+              });
+              doc.addImage(c.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, c.width, c.height);
+              return doc.output("blob");
+            }
+          });
+        }
+
+        if (ext === "pdf") {
+          add({
+            label: "PNG", ext: "png", mime: "image/png", quality: false,
+            run: async (f) => canvasToBlob(await pdfFirstPageCanvas(f), "image/png")
+          });
+          add({
+            label: "JPG", ext: "jpg", mime: "image/jpeg", quality: true,
+            run: async (f, o) => canvasToBlob(await pdfFirstPageCanvas(f), "image/jpeg", o.q)
+          });
+          add({
+            label: "TXT", ext: "txt", mime: "text/plain", quality: false,
+            run: async (f) => textBlob(await pdfToText(f), "text/plain")
+          });
+        }
+
+        if (AV_EXT.includes(ext)) {
+          add({ label: "WAV", ext: "wav", mime: "audio/wav", quality: false, run: (f) => audioToWav(f) });
+        }
+
+        Object.keys(TEXT_CONV).forEach((key) => {
+          if (key.split(">")[0] !== ext) return;
+          const conv = TEXT_CONV[key];
+          add({
+            label: conv.label, ext: conv.ext, mime: conv.mime, quality: false,
+            run: async (f) => textBlob(conv.fn(await f.text()), conv.mime)
+          });
+        });
+
+        if (ext === "txt") {
+          add({
+            label: { ar: "ملف من Base64", en: "File from Base64" }, ext: "bin",
+            mime: "application/octet-stream", quality: false,
+            run: async (f) => new Blob([base64ToBytes(await f.text())])
+          });
+        }
+
+        // يتاح لكل الملفات
+        add({
+          label: { ar: "Base64 نصي", en: "Base64 text" }, ext: "txt", mime: "text/plain", quality: false,
+          run: async (f) => textBlob(bytesToBase64(await f.arrayBuffer()), "text/plain")
+        });
+
+        return targets;
+      }
+
+      // ---------- تبديل اللغة ----------
+      const langBtn = $("lang-toggle");
+
+      function applyLang() {
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        document.title = t("title");
+        document.querySelector('meta[name="description"]').setAttribute("content", t("metaDesc"));
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          el.textContent = t(el.dataset.i18n);
+        });
+        document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+          el.placeholder = t(el.dataset.i18nPh);
+        });
+
+        langBtn.textContent = lang === "ar" ? "EN" : "ع";
+        langBtn.setAttribute("aria-label", t("toggleLabel"));
+
+        document.querySelectorAll(".status").forEach(renderStatus);
+        renderFileInfo();
+        renderMeta();
+        renderTargetOptions();
+        syncQuality();
+        fillDst();
+      }
+
+      langBtn.addEventListener("click", () => {
+        lang = lang === "ar" ? "en" : "ar";
+        applyLang();
+      });
+
+      // ---------- التبويبات ----------
+      const tabs = [$("tab-file"), $("tab-text")];
+      const panels = [$("panel-file"), $("panel-text")];
+
+      function selectTab(index) {
+        tabs.forEach((tb, i) => {
+          const active = i === index;
+          tb.setAttribute("aria-selected", active ? "true" : "false");
+          tb.tabIndex = active ? 0 : -1;
+          panels[i].hidden = !active;
+        });
+        tabs[index].focus();
+      }
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => selectTab(i));
+        tab.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+            e.preventDefault();
+            selectTab(i === 0 ? 1 : 0);
+          }
+        });
+      });
+
+      // ---------- تحويل ملف ----------
+      const fileInput = $("file-input");
+      const fileDrop = $("file-drop");
+      const chooseBtn = $("choose-btn");
+      const fileInfo = $("file-info");
+      const fileTarget = $("file-target");
+      const fileQuality = $("file-quality");
+      const qualityValue = $("quality-value");
+      const fileConvert = $("file-convert");
+      const fileDownload = $("file-download");
+      const fileStatus = $("file-status");
+      const filePreview = $("file-preview");
+      const fileOut = $("file-out");
+      const fileMeta = $("file-meta");
+
+      let currentFile = null;
+      let currentTargets = [];
+      let outputUrl = null;
+      let metaData = null;
+
+      function selectedTarget() {
+        return currentTargets[Number(fileTarget.value)];
+      }
+
+      function renderTargetOptions() {
+        const prev = fileTarget.value;
+        fileTarget.innerHTML = "";
+        if (currentTargets.length === 0) {
+          const opt = document.createElement("option");
+          opt.textContent = t("chooseFirst");
+          fileTarget.appendChild(opt);
+          fileTarget.disabled = true;
+          return;
+        }
+        currentTargets.forEach((tg, i) => {
+          const opt = document.createElement("option");
+          opt.value = String(i);
+          opt.textContent = L(tg.label) + " (." + tg.ext + ")";
+          fileTarget.appendChild(opt);
+        });
+        if (prev && currentTargets[Number(prev)]) fileTarget.value = prev;
+        fileTarget.disabled = false;
+      }
+
+      function syncQuality() {
+        const tg = selectedTarget();
+        const enabled = !!(tg && tg.quality);
+        fileQuality.disabled = !enabled;
+        qualityValue.textContent = enabled ? fileQuality.value + "%" : t("notApplied");
+      }
+
+      function renderFileInfo() {
+        if (!currentFile) { fileInfo.hidden = true; return; }
+        const ext = extOf(currentFile.name).toUpperCase() || t("unknownType");
+        fileInfo.textContent = t("fileLabel") + ": " + currentFile.name + " · " +
+          formatSize(currentFile.size) + " · " + t("typeLabel") + ": " + ext;
+        fileInfo.hidden = false;
+      }
+
+      function renderMeta() {
+        if (!metaData) { fileMeta.textContent = ""; return; }
+        let text = metaData.filename + " · " + formatSize(metaData.size);
+        if (metaData.pct > 0) text += " · " + t("smallerBy").replace("{p}", metaData.pct);
+        fileMeta.textContent = text;
+      }
+
+      function loadFile(file) {
+        if (!file) return;
+        if (file.size > MAX_BYTES) {
+          setStatus(fileStatus, "tooBig", "error");
+          return;
+        }
+        currentFile = file;
+        currentTargets = makeTargets(file);
+        renderTargetOptions();
+        fileConvert.disabled = false;
+        renderFileInfo();
+        fileDownload.hidden = true;
+        filePreview.hidden = true;
+        metaData = null;
+        syncQuality();
+        setStatus(fileStatus, "ready", "");
+      }
+
+      chooseBtn.addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", () => {
+        loadFile(fileInput.files[0]);
+        fileInput.value = "";
+      });
+      fileTarget.addEventListener("change", syncQuality);
+      fileQuality.addEventListener("input", () => {
+        qualityValue.textContent = fileQuality.value + "%";
+      });
+
+      ["dragenter", "dragover"].forEach((ev) =>
+        fileDrop.addEventListener(ev, (e) => { e.preventDefault(); fileDrop.classList.add("over"); })
+      );
+      ["dragleave", "drop"].forEach((ev) =>
+        fileDrop.addEventListener(ev, (e) => { e.preventDefault(); fileDrop.classList.remove("over"); })
+      );
+      fileDrop.addEventListener("drop", (e) => {
+        const file = e.dataTransfer.files[0];
+        if (file) loadFile(file);
+      });
+
+      fileConvert.addEventListener("click", async () => {
+        const tg = selectedTarget();
+        if (!tg || !currentFile) return;
+        fileConvert.disabled = true;
+        setStatus(fileStatus, "converting", "");
+
+        try {
+          const blob = await tg.run(currentFile, { q: Number(fileQuality.value) / 100 });
+          if (outputUrl) URL.revokeObjectURL(outputUrl);
+          outputUrl = URL.createObjectURL(blob);
+
+          const filename = baseName(currentFile.name) + "." + tg.ext;
+          fileDownload.href = outputUrl;
+          fileDownload.download = filename;
+          fileDownload.hidden = false;
+
+          if (blob.type.startsWith("image/")) {
+            fileOut.src = outputUrl;
+            fileOut.alt = t("convertedAlt") || "";
+            filePreview.hidden = false;
+          } else {
+            filePreview.hidden = true;
+          }
+
+          const pct = blob.size < currentFile.size
+            ? Math.round((1 - blob.size / currentFile.size) * 100)
+            : 0;
+          metaData = { filename, size: blob.size, pct };
+          renderMeta();
+          setStatus(fileStatus, "success", "ok");
+        } catch (err) {
+          setStatus(fileStatus, err.key || "errGeneric", "error");
+        } finally {
+          fileConvert.disabled = false;
+        }
+      });
+
+      // ---------- تحويل النص الملصوق ----------
+      const textSrc = $("text-src");
+      const textDst = $("text-dst");
+      const textInput = $("text-input");
+      const textRun = $("text-run");
+      const textStatus = $("text-status");
+      const textOutWrap = $("text-output-wrap");
+      const textOutput = $("text-output");
+      const textDownload = $("text-download");
+      const textCopy = $("text-copy");
+      let lastText = null;
+
+      Object.keys(SRC_LABELS).forEach((src) => {
+        const opt = document.createElement("option");
+        opt.value = src;
+        opt.textContent = SRC_LABELS[src];
+        textSrc.appendChild(opt);
+      });
+
+      function fillDst() {
+        const src = textSrc.value;
+        const prev = textDst.value;
+        textDst.innerHTML = "";
+        Object.keys(TEXT_CONV)
+          .filter((k) => k.split(">")[0] === src)
+          .forEach((key) => {
+            const opt = document.createElement("option");
+            opt.value = key;
+            opt.textContent = TEXT_CONV[key].label;
+            textDst.appendChild(opt);
+          });
+        if (prev && TEXT_CONV[prev]) textDst.value = prev;
+      }
+      textSrc.addEventListener("change", fillDst);
+      fillDst();
+
+      textRun.addEventListener("click", () => {
+        const input = textInput.value.trim();
+        if (!input) {
+          setStatus(textStatus, "errEmpty", "error");
+          return;
+        }
+        const conv = TEXT_CONV[textDst.value];
+        try {
+          const out = conv.fn(input);
+          lastText = { text: out, mime: conv.mime, ext: conv.ext };
+          textOutput.value = out;
+          textOutWrap.hidden = false;
+          setStatus(textStatus, "success", "ok");
+        } catch (err) {
+          textOutWrap.hidden = true;
+          setStatus(textStatus, "errConvert", "error", ": " + (err.key ? t(err.key) : err.message));
+        }
+      });
+
+      textDownload.addEventListener("click", () => {
+        if (!lastText) return;
+        downloadBlob(textBlob(lastText.text, lastText.mime), "converted." + lastText.ext);
+      });
+
+      textCopy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(textOutput.value);
+          setStatus(textStatus, "copied", "ok");
+        } catch (e) {
+          textOutput.select();
+          setStatus(textStatus, "copyManual", "error");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
