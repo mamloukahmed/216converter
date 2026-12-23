@@ -3,15 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="google-site-verification" content="pTJbyqUGYOpZbKwTVSZo-mbHwzYLRAgt4g7Sjj8fCbQ" />
   <title>216 converter | حوّل الصور وPDF والصوت والبيانات مجاناً في متصفحك</title>
   <meta name="description" content="حوّل الصور وملفات PDF والصوت والفيديو وCSV وJSON وXML وMarkdown مباشرة في متصفحك، دون رفع الملفات إلى أي خادم.">
+  <meta name="keywords" content="216 converter, محول ملفات, تحويل PDF, تحويل الصور, CSV الى JSON, JSON الى XML, Base64, file converter, browser converter">
+  <meta name="author" content="Arabdev_216">
+  <meta name="application-name" content="216 converter">
+  <meta name="theme-color" content="#0E6B57">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://example.com/">
-  <meta property="og:title" content="216 converter">
+  <link rel="canonical" href="https://mamloukahmed.github.io/216converter/">
+  <link rel="alternate" hreflang="ar" href="https://mamloukahmed.github.io/216converter/">
+  <link rel="alternate" hreflang="en" href="https://mamloukahmed.github.io/216converter/">
+  <link rel="alternate" hreflang="x-default" href="https://mamloukahmed.github.io/216converter/">
+
+  <meta property="og:title" content="216 converter | حوّل الصور وPDF والصوت والبيانات مجاناً في متصفحك">
   <meta property="og:description" content="حوّل ملفاتك مباشرة في متصفحك، دون رفعها.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://example.com/">
+  <meta property="og:url" content="https://mamloukahmed.github.io/216converter/">
+  <meta property="og:site_name" content="216 converter">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="216 converter | حوّل الصور وPDF والصوت والبيانات مجاناً">
+  <meta name="twitter:description" content="حوّل الصور وملفات PDF والصوت والفيديو وCSV وJSON وXML وMarkdown مباشرة في متصفحك، دون رفع الملفات إلى أي خادم.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "216 converter",
+    "url": "https://mamloukahmed.github.io/216converter/",
+    "description": "حوّل الصور وملفات PDF والصوت والفيديو وCSV وJSON وXML وMarkdown مباشرة في متصفحك، دون رفع الملفات إلى أي خادم.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": ["ar", "en"],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Arabdev_216"
+    }
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -410,7 +447,6 @@
           "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
       }
 
-      // ---------- الترجمات ----------
       const I18N = {
         ar: {
           title: "216 converter | حوّل الصور وPDF والصوت والبيانات مجاناً في متصفحك",
@@ -551,14 +587,12 @@
         return typeof label === "string" ? label : label[lang];
       }
 
-      // خطأ يحمل مفتاح الترجمة حتى يُعاد عرضه باللغة الحالية
       function fail(key) {
         const e = new Error(t(key));
         e.key = key;
         return e;
       }
 
-      // ---------- أدوات عامة ----------
       const statusMap = new Map();
 
       function setStatus(el, key, type, suffix, raw) {
@@ -610,12 +644,10 @@
       }
 
       function textBlob(text, mime) {
-        // BOM يساعد برنامج Excel على قراءة العربية بشكل صحيح
         const bom = /csv|tab-separated/.test(mime) ? "\uFEFF" : "";
         return new Blob([bom + text], { type: mime + ";charset=utf-8" });
       }
 
-      // ---------- قراءة وكتابة CSV وTSV ----------
       function parseDelim(text, delim) {
         const rows = [];
         let row = [];
@@ -711,7 +743,6 @@
           .join("\r\n");
       }
 
-      // ---------- JSON وXML ----------
       function jsonToXml(text) {
         const data = JSON.parse(text);
         const safeTag = (n) => {
@@ -757,7 +788,6 @@
         return JSON.stringify({ [root.localName]: conv(root) }, null, 2);
       }
 
-      // ---------- Markdown ----------
       function mdInline(s) {
         let x = escHtml(s);
         x = x.replace(/`([^`]+)`/g, "<code>$1</code>");
@@ -810,7 +840,6 @@
           out.join("\n") + "\n</body>\n</html>";
       }
 
-      // جدول التحويلات النصية: المفتاح "المصدر>الناتج"
       const SRC_LABELS = { csv: "CSV", tsv: "TSV", json: "JSON", xml: "XML", md: "Markdown" };
       const TEXT_CONV = {
         "csv>json": { label: "JSON", ext: "json", mime: "application/json", fn: (s) => csvToJson(s, ",") },
@@ -823,7 +852,6 @@
         "md>html": { label: "HTML", ext: "html", mime: "text/html", fn: mdToHtml }
       };
 
-      // ---------- أدوات الصور والصوت و PDF ----------
       async function imageToCanvas(file, flatten) {
         const url = URL.createObjectURL(file);
         try {
@@ -958,7 +986,6 @@
         return bytes;
       }
 
-      // ---------- تحديد الصيغ المتاحة لكل ملف ----------
       const RASTER = {
         png: { label: "PNG", ext: "png", mime: "image/png" },
         jpg: { label: "JPG", ext: "jpg", mime: "image/jpeg", quality: true, flatten: true },
@@ -1036,7 +1063,6 @@
           });
         }
 
-        // يتاح لكل الملفات
         add({
           label: { ar: "Base64 نصي", en: "Base64 text" }, ext: "txt", mime: "text/plain", quality: false,
           run: async (f) => textBlob(bytesToBase64(await f.arrayBuffer()), "text/plain")
@@ -1045,7 +1071,6 @@
         return targets;
       }
 
-      // ---------- تبديل اللغة ----------
       const langBtn = $("lang-toggle");
 
       function applyLang() {
@@ -1077,7 +1102,6 @@
         applyLang();
       });
 
-      // ---------- التبويبات ----------
       const tabs = [$("tab-file"), $("tab-text")];
       const panels = [$("panel-file"), $("panel-text")];
 
@@ -1101,7 +1125,6 @@
         });
       });
 
-      // ---------- تحويل ملف ----------
       const fileInput = $("file-input");
       const fileDrop = $("file-drop");
       const chooseBtn = $("choose-btn");
@@ -1243,7 +1266,6 @@
         }
       });
 
-      // ---------- تحويل النص الملصوق ----------
       const textSrc = $("text-src");
       const textDst = $("text-dst");
       const textInput = $("text-input");
@@ -1316,3 +1338,4 @@
   </script>
 </body>
 </html>
+```[cite: 1]
